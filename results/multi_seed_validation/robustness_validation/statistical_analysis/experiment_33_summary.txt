@@ -1,0 +1,45 @@
+EXPERIMENT 33: MULTI-SEED ROBUSTNESS STATISTICAL ANALYSIS
+=================================================================
+
+Five matched random seeds were compared.
+Positive paired differences indicate higher SimCLR values.
+
+IMPORTANT LIMITATIONS:
+- Only five paired seeds were evaluated.
+- Statistical power is limited.
+- Both paired t-test and exact Wilcoxon results are reported.
+- Holm correction is applied separately to each test family.
+- These results do not establish universal model superiority.
+
+Clean accuracy
+---------------------------------------------
+SimCLR mean: 71.1820
+Supervised mean: 94.3880
+Paired difference (SimCLR - Supervised): -23.2060
+95% CI: [-24.6986, -21.7134]
+Paired t-test p: 0.000002
+Paired t-test Holm p: 0.000005
+Exact Wilcoxon p: 0.062500
+Wilcoxon Holm p: 0.187500
+
+Mean corruption accuracy
+---------------------------------------------
+SimCLR mean: 56.2812
+Supervised mean: 73.6819
+Paired difference (SimCLR - Supervised): -17.4007
+95% CI: [-19.0836, -15.7178]
+Paired t-test p: 0.000009
+Paired t-test Holm p: 0.000018
+Exact Wilcoxon p: 0.062500
+Wilcoxon Holm p: 0.187500
+
+Clean-to-corruption accuracy drop
+---------------------------------------------
+SimCLR mean: 14.9008
+Supervised mean: 20.7061
+Paired difference (SimCLR - Supervised): -5.8053
+95% CI: [-7.0717, -4.5389]
+Paired t-test p: 0.000220
+Paired t-test Holm p: 0.000220
+Exact Wilcoxon p: 0.062500
+Wilcoxon Holm p: 0.187500

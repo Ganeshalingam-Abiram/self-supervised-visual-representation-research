@@ -1,0 +1,87 @@
+EXPERIMENT 31: MULTI-SEED COMPARATIVE STATISTICAL ANALYSIS
+======================================================================
+
+Research project:
+Evaluating Robust, Data-Efficient and Explainable Visual Representations through Self-Supervised Learning
+
+Experimental design:
+- Five matched seeds: 11, 22, 33, 42, 55
+- Four labelled-data fractions: 1%, 10%, 25%, 100%
+- Twenty matched seed/fraction configurations
+- Paired t-tests and exact Wilcoxon signed-rank tests
+- Holm correction across four fraction-level comparisons
+- Paired 95% t confidence intervals
+
+COMPARATIVE RESULTS
+----------------------------------------------------------------------
+
+Labelled fraction: 1%
+SimCLR accuracy: 61.656% +/- 2.461
+Supervised accuracy: 29.610% +/- 4.944
+Paired difference: +32.046 percentage points
+95% paired CI: [24.052, 40.040]
+
+Labelled fraction: 10%
+SimCLR accuracy: 67.916% +/- 1.532
+Supervised accuracy: 65.556% +/- 2.189
+Paired difference: +2.360 percentage points
+95% paired CI: [-1.251, 5.971]
+
+Labelled fraction: 25%
+SimCLR accuracy: 69.820% +/- 1.634
+Supervised accuracy: 84.874% +/- 0.819
+Paired difference: -15.054 percentage points
+95% paired CI: [-17.975, -12.133]
+
+Labelled fraction: 100%
+SimCLR accuracy: 72.194% +/- 1.203
+Supervised accuracy: 94.390% +/- 0.172
+Paired difference: -22.196 percentage points
+95% paired CI: [-23.495, -20.897]
+
+
+STATISTICAL TEST RESULTS
+----------------------------------------------------------------------
+
+Fraction: 1%
+Paired t-test p-value: 0.000371
+Paired t-test Holm-adjusted p-value: 0.000741
+Exact Wilcoxon p-value: 0.062500
+Wilcoxon Holm-adjusted p-value: 0.250000
+Paired t-test significant after Holm correction: True
+Wilcoxon significant after Holm correction: False
+
+Fraction: 10%
+Paired t-test p-value: 0.143815
+Paired t-test Holm-adjusted p-value: 0.143815
+Exact Wilcoxon p-value: 0.187500
+Wilcoxon Holm-adjusted p-value: 0.250000
+Paired t-test significant after Holm correction: False
+Wilcoxon significant after Holm correction: False
+
+Fraction: 25%
+Paired t-test p-value: 0.000139
+Paired t-test Holm-adjusted p-value: 0.000416
+Exact Wilcoxon p-value: 0.062500
+Wilcoxon Holm-adjusted p-value: 0.250000
+Paired t-test significant after Holm correction: True
+Wilcoxon significant after Holm correction: False
+
+Fraction: 100%
+Paired t-test p-value: 0.000001
+Paired t-test Holm-adjusted p-value: 0.000005
+Exact Wilcoxon p-value: 0.062500
+Wilcoxon Holm-adjusted p-value: 0.250000
+Paired t-test significant after Holm correction: True
+Wilcoxon significant after Holm correction: False
+
+
+METHODOLOGICAL LIMITATIONS
+----------------------------------------------------------------------
+1. Statistical comparisons use five paired seed-level results per labelled-data fraction. The sample size is small.
+2. SimCLR pretraining uses all 50,000 CIFAR-10 training images without labels. Supervised models train from scratch using only the selected labelled subset.
+3. Therefore, the comparison evaluates self-supervised pretraining plus linear probing against supervised-from-scratch training. It is not an equal-unlabelled-data-access comparison.
+4. The paired tests compare seed-level runs. They do not establish causal superiority or generalization to other datasets.
+5. Confidence intervals are based on a t distribution with four degrees of freedom.
+6. The Wilcoxon exact p-values have limited resolution with only five paired observations.
+7. Results should be interpreted alongside the experimental protocols and not as proof that either method is universally superior.

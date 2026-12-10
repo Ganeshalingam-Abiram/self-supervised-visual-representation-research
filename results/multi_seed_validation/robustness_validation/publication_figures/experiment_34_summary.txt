@@ -1,0 +1,17 @@
+EXPERIMENT 34: ROBUSTNESS VISUALIZATION
+============================================================
+
+PNG figures generated: 7
+PDF figures generated: 6
+
+Figures:
+fig34_01_clean_vs_corruption_accuracy.png
+fig34_02_severity_wise_robustness.png
+fig34_03_corruption_wise_accuracy.png
+fig34_04_five_seed_variability.png
+fig34_05_paired_differences_confidence_intervals.png
+fig34_06_accuracy_drop.png
+fig34_contact_sheet.png
+
+All visualizations were generated from existing results.
+No model training was performed.

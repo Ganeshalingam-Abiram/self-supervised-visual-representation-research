@@ -1,0 +1,3 @@
+model,clean_accuracy,mean_corruption_accuracy,accuracy_drop,accuracy_retention_percent
+SimCLR,71.9,57.891263157894734,14.008736842105272,80.51636044213454
+Supervised,93.76,74.08221052631579,19.677789473684214,79.01259655110472

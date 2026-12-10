@@ -1,0 +1,36 @@
+EXPERIMENT 32: MULTI-SEED ROBUSTNESS VALIDATION
+=================================================================
+
+Seeds: [11, 22, 33, 42, 55]
+Corruption types: 19
+Severity levels: 5
+Corruption conditions per model: 95
+Clean test images per model: 10000
+
+OVERALL MODEL SUMMARY
+model_type  clean_accuracy_mean  clean_accuracy_sd  mean_corruption_accuracy_mean  mean_corruption_accuracy_sd  accuracy_drop_mean  accuracy_drop_sd
+    SimCLR               71.182           1.359621                      56.281200                     1.896726           14.900800          0.919392
+Supervised               94.388           0.166343                      73.681874                     0.914229           20.706126          0.761454
+
+PER-SEED RESULTS
+model_type  seed  clean_accuracy  mean_corruption_accuracy  accuracy_drop
+    SimCLR    11           71.40                 55.218947      16.181053
+    SimCLR    22           71.95                 57.313263      14.636737
+    SimCLR    33           72.21                 57.652526      14.557474
+    SimCLR    42           71.53                 57.780526      13.749474
+    SimCLR    55           68.82                 53.440737      15.379263
+Supervised    11           94.48                 73.861789      20.618211
+Supervised    22           94.43                 73.548316      20.881684
+Supervised    33           94.54                 74.921263      19.618737
+Supervised    42           94.38                 73.721053      20.658947
+Supervised    55           94.11                 72.356947      21.753053
+
+IMPORTANT METHODOLOGICAL NOTES
+- Mean corruption accuracy is the arithmetic mean of 95 corruption-severity accuracies.
+- It is not official CIFAR-10-C mCE.
+- Standard deviations are calculated across five seeds.
+- SimCLR uses unlabeled CIFAR-10 pretraining and validation-selected linear classifiers.
+- Supervised models use full-data supervised training checkpoints from Experiment 29.
+- The two model training protocols are not identical.
+
+Runtime: 52.15 minutes

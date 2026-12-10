@@ -1,0 +1,7 @@
+metric,value
+Number of data fractions,4.0
+SimCLR accuracy wins,2.0
+Supervised accuracy wins,2.0
+Tied results,0.0
+Mean SimCLR accuracy,67.38
+Mean supervised accuracy,67.8175

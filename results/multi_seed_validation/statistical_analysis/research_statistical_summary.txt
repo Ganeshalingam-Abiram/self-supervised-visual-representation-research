@@ -1,0 +1,44 @@
+
+MULTI-SEED SIMCLR LINEAR EVALUATION
+STATISTICAL ANALYSIS
+
+Number of independent pretraining seeds: 5
+
+Random seeds:
+[11, 22, 33, 42, 55]
+
+TEST ACCURACY
+Mean: 71.1820%
+Standard deviation: 1.3596
+95% t-confidence interval:
+[69.4938%, 72.8702%]
+
+MACRO F1
+Mean: 0.709804
+Standard deviation: 0.013065
+
+BEST SEED
+Seed: 33
+Accuracy: 72.2100%
+
+LOWEST-PERFORMING SEED
+Seed: 55
+Accuracy: 68.8200%
+
+ACCURACY RANGE
+3.3900 percentage points
+
+INTERPRETATION
+The results describe performance variability across five
+SimCLR pretraining seeds under the same evaluation protocol.
+
+The confidence interval is a t-based interval across the
+five seed-level test accuracies. It describes uncertainty
+in the mean across these runs, not uncertainty across
+individual test images.
+
+Only five seeds were evaluated, so estimates remain
+relatively uncertain.
+
+No claim of statistical superiority over another model
+is made in this experiment.

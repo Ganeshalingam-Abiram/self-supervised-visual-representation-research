@@ -1,0 +1,2 @@
+method,best_test_accuracy,final_test_accuracy,epochs,seed
+Supervised ResNet-18 Frozen Encoder,93.71,93.51,30,42

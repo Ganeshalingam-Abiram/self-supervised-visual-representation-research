@@ -1,0 +1,3 @@
+model_type,clean_accuracy_mean,mean_corruption_accuracy
+SimCLR,71.18199999999999,56.2812
+Supervised,94.388,73.68187368421052

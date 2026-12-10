@@ -1,0 +1,2 @@
+clean_accuracy,mean_corruption_accuracy,clean_to_corruption_drop,num_corruptions,num_severity_levels,num_conditions,num_corrupted_images
+93.76,74.08221052631579,19.677789473684214,19,5,95,950000

@@ -1,0 +1,5 @@
+category,number_of_conditions,mean_accuracy
+Noise,20,48.221
+Blur,25,56.0092
+Weather,25,62.931999999999995
+Digital,25,62.4688

@@ -1,0 +1,2 @@
+clean_accuracy,mean_corruption_accuracy,accuracy_drop_percentage_points,number_of_corruptions,number_of_severities
+71.9,57.891263157894734,14.008736842105272,19,5
