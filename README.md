@@ -244,3 +244,36 @@ This README describes the current implementation and should be updated when the 
 
 Evaluating Robust, Data-Efficient and Explainable Visual Representations through Self-Supervised Learning
 ```
+## 10. Running the Experiments
+
+Open PowerShell in the project directory.
+
+### Activate the virtual environment
+
+```powershell
+.\.venv\Scripts\Activate.ps1
+```
+
+### Check Python
+
+```powershell
+python --version
+```
+
+### Check CUDA availability
+
+```powershell
+python -c "import torch; print(torch.cuda.is_available()); print(torch.cuda.get_device_name(0) if torch.cuda.is_available() else 'CPU')"
+```
+
+### Run an individual experiment
+
+For example:
+
+```powershell
+python .\32_multiseed_robustness_validation.py
+```
+
+Experiments may require considerable time, GPU memory and disk space. Check dataset paths, script configuration and checkpoint availability before execution.
+
+**Important:** The robustness validation script initializes its output CSV at the beginning of a run. An interrupted run cannot automatically resume.
