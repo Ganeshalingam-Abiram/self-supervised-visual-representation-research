@@ -38,7 +38,7 @@ The main dataset is CIFAR-10.
 |---|---|
 | Training images | 50,000 |
 | Test images | 10,000 |
-| Image dimensions | 32 Ã— 32 |
+| Image dimensions | 32 x 32 |
 | Colour channels | 3 |
 | Number of classes | 10 |
 | Training labels | Available for supervised experiments |
@@ -303,7 +303,7 @@ SimCLR linear evaluation was conducted across five random seeds.
 |---|---:|
 | Mean test accuracy | 71.182% |
 | Standard deviation | 1.360 pp |
-| 95% confidence interval | 69.494%â€“72.870% |
+| 95% confidence interval | 69.494%-72.870% |
 | Mean macro F1 | 0.709804 |
 
 ### 7.3 Data-Efficiency Comparison
