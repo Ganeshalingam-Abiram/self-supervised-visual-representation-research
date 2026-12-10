@@ -1,4 +1,4 @@
-﻿# Evaluating Robust, Data-Efficient and Explainable Visual Representations through Self-Supervised Learning
+# Evaluating Robust, Data-Efficient and Explainable Visual Representations through Self-Supervised Learning
 
 ## 1. Project Overview
 
@@ -228,7 +228,12 @@ The supervised model is trained using labelled CIFAR-10 images and evaluated und
 
 Linear evaluation is used to assess the quality of learned representations.
 
-A linear classifier is trained on frozen encoder features.
+A linear classifier is trained on frozen encoder features. The 50,000 CIFAR-10 training images are divided into:
+
+- 45,000 images for linear-classifier training.
+- 5,000 images for validation and model selection.
+
+The split is stratified by class and uses validation seed `2026`. The official 10,000-image CIFAR-10 test set is kept separate for final evaluation.
 
 The evaluation uses five random seeds:
 
@@ -245,7 +250,7 @@ The evaluated fractions are:
 - 25%
 - 100%
 
-Five random seeds are used, with shared subsets for comparative experiments.
+Five random seeds are used, with shared, stratified subsets generated from the full 50,000-image CIFAR-10 training set.
 
 The number of labelled training images is:
 
@@ -255,6 +260,10 @@ The number of labelled training images is:
 | 10% | 5,000 |
 | 25% | 12,500 |
 | 100% | 50,000 |
+
+The data-efficiency experiments use the selected subsets for training and the official 10,000-image CIFAR-10 test set for final evaluation. They do not use the 5,000-image linear-evaluation validation partition for model selection.
+
+Consequently, some images selected for data-efficiency experiments also belong to the linear-evaluation validation partition. This is a difference between the data protocols used across experiments; it does not, by itself, indicate test-set leakage.
 
 ### 6.6 Corruption Robustness
 
@@ -381,7 +390,7 @@ The current research has several limitations:
 - The evaluation primarily uses CIFAR-10 and CIFAR-10-C.
 - Results do not establish generalisation to all datasets or real-world domains.
 - SimCLR and supervised learning use different training protocols and data-access assumptions.
-- The shared data-efficiency subsets and linear-evaluation validation pool have an overlap issue that requires transparent reporting and careful interpretation.
+- Data-efficiency experiments use the full 50,000-image training pool, whereas linear evaluation uses a 45,000/5,000 training-validation split. Their training-image selections therefore overlap across experiments; this protocol difference should be considered when interpreting cross-experiment comparisons.
 - Five random seeds provide limited statistical power.
 - Mean corruption accuracy is not equivalent to official CIFAR-10-C mCE.
 - Explainability results depend on the selected attribution method and faithfulness evaluation protocols.
